@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar pedido | Sei Coffee</title>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #f6efe7;
+            color: #3b2f2f;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #ecd2a8 !important;
+            padding: 5px 0;
+        }
+       
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 3rem;
+            color: #3b2f2f;
+            text-shadow: 1px 1px 2px #fff;
+            text-decoration: none;
+        }
+       
+        .nav-link {
+            background: white;
+            margin: 0 6px;
+            padding: 6px 14px !important;
+            border-radius: 20px;
+            color: #3b2f2f !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+       
+        .nav-link:hover {
+            background-color: #f1e3c6;
+        }
+
+
+        .carrito-icono {
+            position: absolute;
+            right: 20px;
+            top: 75%;
+            transform: translateY(-50%);
+            font-size: 1.8rem;
+            color: #3b2f2f;
+        }
+
+
+        /* CONTENEDORES */
+        .container-main {
+            width: 80%;
+            margin: 40px auto;
+            flex: 1;
+        }
+
+
+        .bloque-grande {
+            background-color: #e8cfa3;
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+
+        .bloque-blanco {
+            background-color: white;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #5a3e36;
+            text-align: center;
+            text-shadow: 1px 1px 2px #fff;
+            margin-bottom: 30px;
+        }
+
+
+        /* FORMULARIO */
+        .form-label {
+            font-weight: 600;
+            color: #5a3e36;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+
+        .form-control {
+            border: 1px solid #eee;
+            padding: 12px;
+            border-radius: 12px;
+            background-color: #fcfcfc;
+        }
+
+
+        .info-recogida {
+            background-color: #f6efe7;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #ecd2a8;
+            margin-bottom: 25px;
+        }
+
+
+        .btn-confirmar {
+            background-color: #3b2f2f;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: 600;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+
+        .btn-confirmar:hover {
+            background-color: #5a3e36;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+
+        footer {
+            background-color: #ecd2a8;
+            color: #3b2f2f;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <nav class="navbar navbar-expand-lg position-relative">
+        <a href="/carrito" class="carrito-icono"><i class="bi bi-cart3"></i></a>
+        <div class="container-fluid d-flex flex-column align-items-center">
+            <a class="navbar-brand mb-1" href="/">Sei Coffee</a>
+            <div class="w-100 position-relative d-flex justify-content-center">
+                <ul class="navbar-nav flex-row mb-0">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/carta">Carta</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/reserva">Reserva</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/fotos-clientes">Fotos</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container-main">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+               
+                <div class="bloque-grande">
+                    <h2 class="section-title">Finalizar pedido</h2>
+                   
+                    <div class="bloque-blanco">
+                        <form method="post" action="/pedido/realizar">
+                           
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Nombre completo</label>
+                                    <input type="text" name="nombre" class="form-control" placeholder="Tu nombre" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Teléfono de contacto</label>
+                                    <input type="tel" name="telefono" class="form-control" placeholder="Ej: 600 000 000" required>
+                                </div>
+                            </div>
+
+
+                            <div class="mb-4">
+                                <label class="form-label">Correo electrónico</label>
+                                <input type="email" name="email" class="form-control" placeholder="Para enviarte el ticket digital">
+                            </div>
+
+
+                            <input type="hidden" name="indicaciones" value="Sin indicaciones adicionales">
+                            <input type="hidden" name="horaRecogida" value="Lo antes posible">
+
+
+                            <div class="info-recogida">
+                                <h5 style="font-family: 'Playfair Display'; color: #5a3e36;"><i class="bi bi-shop me-2"></i>Recogida en local</h5>
+                                <p class="mb-1 small"><strong>Sei Coffee Boutique</strong></p>
+                                <p class="mb-0 small text-muted">C. de la Telefónica, 2, 28944 Fuenlabrada, Madrid</p>
+                                <hr style="border-top: 1px solid #ecd2a8; opacity: 0.3;">
+                                <p class="mb-0 small text-muted"><i class="bi bi-wallet2 me-2"></i>El pago se realiza en el mostrador al recoger.</p>
+                            </div>
+
+
+                            <button type="submit" class="btn btn-confirmar">
+                                Confirmar pedido <i class="bi bi-check-circle ms-2"></i>
+                            </button>
+                           
+                            <div class="text-center mt-3">
+                                <a href="/carrito" style="color: #3b2f2f; font-size: 0.8rem; text-decoration: none;">
+                                    <i class="bi bi-arrow-left"></i> Volver al carrito
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer>
+        <p>© 2026 Sei Coffee</p>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

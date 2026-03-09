@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes | Sei Coffee</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family:'Montserrat', sans-serif;
+            background: url("img/Inicio/fondo3.jpg") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #ecd2a8 !important;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 3rem;
+            color: #3b2f2f !important;
+            text-decoration: none;
+            text-shadow: 1px 1px 2px #fff;
+        }
+
+        .nav-link {
+            background: white;
+            margin: 0 6px;
+            padding: 6px 14px !important;
+            border-radius: 20px;
+            color: #3b2f2f !important;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            background-color: #f1e3c6;
+        }
+
+        /* GRUPO DERECHA: CUENTA Y CARRITO */
+        .nav-iconos-derecha {
+            position: absolute;
+            right: 20px;
+            top: 75%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .carrito-icono {
+            font-size: 1.8rem;
+            color: #3b2f2f;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .carrito-icono:hover {
+            color: #5a4646;
+        }
+
+        .btn-sei-nav {
+            background: #3b2f2f;
+            color: white !important;
+            border-radius: 20px;
+            padding: 6px 14px !important;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-sei-nav:hover {
+            background: #5a4646;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+        }
+
+        h1{
+            font-family:'Playfair Display', serif;
+        }
+
+        .subtitulo-clientes{
+            text-align:center;
+            font-style: italic;
+            font-size: 1.3rem;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            color: #5a4646;
+        }
+
+        .box{
+            background:#ecd2a8;
+            border-radius:30px;
+            padding:30px;
+        }
+
+        /* GALERÍA */
+        .galeria-imagenes{
+            display:grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap:20px;
+        }
+
+        .galeria-imagenes img{
+            width:100%;
+            height:300px;
+            object-fit:cover;
+            border-radius:20px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.15);
+            transition: 
+                transform 0.35s ease,
+                box-shadow 0.35s ease,
+                filter 0.35s ease;
+        }
+
+        .galeria-imagenes img:hover{
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+            filter: brightness(1.05);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #ecd2a8;
+            color: #3b2f2f;
+            border-radius: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg position-relative">
+    <div class="nav-iconos-derecha">
+        <a href="/login" class="btn-sei-nav">
+            <i class="bi bi-person-circle me-1"></i> Mi cuenta
+        </a>
+        <a href="/carrito" class="carrito-icono">
+            <i class="bi bi-cart3"></i>
+        </a>
+    </div>
+
+    <div class="container flex-column">
+
+        <a class="navbar-brand mb-1" href="/">Sei Coffee</a>
+
+        <div class="w-100 position-relative d-flex justify-content-center">
+
+            <ul class="navbar-nav flex-row mb-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/carta">Carta</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/reserva">Reserva</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="container mt-5">
+    <div class="box">
+        <h1 class="text-center mb-4">Nuestros clientes</h1>
+
+        <p class="subtitulo-clientes">
+            Personas que hacen de Sei Coffee un lugar especial
+        </p>
+
+        <div class="galeria-imagenes">
+            <img src="/img/Clientes/cliente1.webp" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente2.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente3.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente4.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente5.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente6.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente7.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente8.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente9.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente10.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente11.webp" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente12.webp" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente13.webp" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente14.webp" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente15.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente16.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente17.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente18.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente19.png" alt="Cliente en Sei Coffee">
+            <img src="/img/Clientes/cliente20.png" alt="Cliente en Sei Coffee">
+        </div>
+    </div>
+</section>
+
+<footer class="mt-5 p-4 text-center">
+    <p>© 2026 Sei Coffee</p>
+</footer>
+
+</body>
+</html>

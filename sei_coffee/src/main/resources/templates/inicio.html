@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes | Sei Coffee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        * {
+            box-sizing:border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family:'Montserrat', sans-serif;
+            background: url("img/Inicio/fondo3.jpg") no-repeat center center fixed;
+            background-size: cover;
+            color:#3b2f2f;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #ecd2a8 !important;
+            padding: 5px 0;
+            height: 175px;
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 3rem;
+            color:#3b2f2f;
+            text-shadow: 1px 1px 2px #fff;
+        }
+        
+        .nav-link {
+            background: white;
+            margin: 0 6px;
+            padding: 6px 14px !important;
+            border-radius: 20px;
+            color: #3b2f2f !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            background-color: #f1e3c6;
+        }
+
+        /* NUEVOS ESTILOS PARA ICONOS DERECHA */
+        .nav-iconos-derecha {
+            position: absolute;
+            right: 20px;
+            top: 75%; /* Tu posición original */
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .carrito-icono {
+            font-size: 1.8rem;
+            color: #3b2f2f;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .carrito-icono:hover {
+            color: #5a4646;
+        }
+
+        .btn-sei-nav {
+            background: #3b2f2f;
+            color: white !important;
+            border-radius: 20px;
+            padding: 6px 14px !important;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-sei-nav:hover {
+            background: #5a4646;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+        }
+        
+        /* Bloques generales */
+        .bloque-grande {
+            background-color: #e8cfa3;
+            border-radius: 40px;
+            padding: 40px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .img-cabecera-bloque {
+            width: 100%;
+            height: 350px; 
+            object-fit: cover; 
+            object-position: center;
+            display: block;
+            margin: 30px 0;
+            image-rendering: -webkit-optimize-contrast; 
+            border-radius: 20px;
+        }
+
+        .bloque h2 {
+            margin-top: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color:#5a3e36;
+            text-align:center;
+            text-shadow: 1px 1px 2px #fff; 
+        }
+
+        .img-exterior {
+            width: 90%;
+            height: 550px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            margin: 40px auto;
+            border-radius: 20px;
+        }
+
+        /* Títulos y subtítulos */
+        h2.section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color:#5a3e36;
+            margin-bottom:20px;
+            text-align:center;
+            text-shadow: 1px 1px 2px #fff;
+        }
+
+        h3.sub-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color:#6d4c41;
+            margin-bottom:15px; 
+        }
+
+        /* Imágenes redondeadas */
+        img { 
+            border-radius: 15px; 
+        }
+
+        /* Bloques blancos para secciones internas */
+        .bloque-blanco {
+            background-color: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        /* Platos */
+        .plato {
+            text-align: center;
+            height: 100%;
+        }
+
+        /* Testimonios */
+        .testimonial {
+            text-align: center;
+            height: 100%;
+        }
+
+        .testimonial p {
+            font-style: italic; 
+            color:#3b2f2f;
+        }
+
+        .testimonial strong {
+            display:block; 
+            margin-top:5px; 
+            color:#5a3e36;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #ecd2a8;
+            color: #3b2f2f;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* Contacto */
+        .contacto-info {
+            font-size: 1.2rem;
+        }
+
+        .contacto-info i {
+            color: #5a3e36;
+            font-size: 1.5rem;
+            margin-right: 6px;
+        }
+
+        .contacto-redes a {
+            margin: 0 15px;
+            font-size: 1.8rem;
+            color: #3b2f2f;
+        }
+
+        /* Ubicación */
+        .ubicacion {
+            padding: 30px;
+            background-color: white;
+            border-radius: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg position-relative">
+        <div class="nav-iconos-derecha">
+            <a href="/login" class="btn-sei-nav">
+                <i class="bi bi-person-circle me-1"></i> Mi cuenta
+            </a>
+            <a href="/carrito" class="carrito-icono">
+                <i class="bi bi-cart3"></i>
+            </a>
+        </div>
+
+        <div class="container flex-column">
+            <a class="navbar-brand mb-1" href="/">Sei Coffee</a>
+            <div class="w-100 position-relative d-flex justify-content-center">
+                <ul class="navbar-nav flex-row mb-0">
+                    <li class="nav-item"><a class="nav-link" href="/carta">Carta</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/reserva">Reserva</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/fotos-clientes">Fotos</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="bloque-grande text-center">
+            <h2 class="section-title">Bienvenidos a Sei Coffee</h2>
+            <div class="row mt-4">
+                <div class="col-md-6 mb-3">
+                    <div class="bloque-blanco">
+                        <h3 class="sub-title">🌸 Nuestra esencia</h3>
+                        <p>En Sei Coffee cuidamos cada detalle para que disfrutes de un espacio acogedor,
+                        tranquilo y con mucho encanto en el corazón de Fuenlabrada.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="bloque-blanco">
+                        <h3 class="sub-title">☕ Café de especialidad</h3>
+                        <p>Seleccionamos los mejores granos y preparamos cada taza con cariño y dedicación
+                        para que cada sorbo sea una experiencia única.</p>
+                    </div>
+                </div>
+            </div>
+
+            <img src="img/Inicio/Local_interior.jpg" class="img-cabecera-bloque mt-4" alt="Interior Sei Coffee">
+        </div>
+
+        <div class="bloque-grande">
+            <h2 class="section-title">Nuestros platos más demandados</h2>
+            <div class="row mt-4">
+                <div class="col-md-4 mb-4">
+                    <div class="bloque-blanco plato">
+                        <img src="/img/Inicio/caferosa.jpg" class="img-fluid mb-3" alt="Cafe rosa">
+                        <h3 class="sub-title">Café rosa</h3>
+                        <p>Latte suave con un delicado toque floral y espuma cremosa teñida en tono rosa, perfecto para quienes buscan una experiencia diferente y elegante.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="bloque-blanco plato">
+                        <img src="/img/Inicio/tortitasnutella.jfif" class="img-fluid mb-3" alt="Tortitas de nutella">
+                        <h3 class="sub-title">Tortitas de nutella</h3>
+                        <p>Esponjosas tortitas artesanales acompañadas de abundante Nutella, fresas, nata y un ligero toque de azúcar glas.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="bloque-blanco plato">
+                        <img src="/img/Inicio/tarta.jfif" class="img-fluid mb-3" alt="Tarta del mes">
+                        <h3 class="sub-title">Tarta del mes</h3>
+                        <p>Nuestra creación especial del mes: una tarta casera elaborada con ingredientes de temporada y una combinación irresistible de sabores.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bloque-grande text-center">
+            <h2 class="section-title">Sobre nosotros</h2>
+            <div class="bloque-blanco">
+                <p>Sei Coffee nació con una idea muy clara: crear un espacio donde el café no sea solo una bebida,
+                sino una experiencia. Un lugar donde cada aroma, cada detalle y cada conversación formen parte
+                de un momento especial.</p>
+
+                <p>Apostamos por el café de especialidad, el brunch creativo y una estética cuidada que invita
+                a quedarse. Nuestro equipo comparte una misma pasión: ofrecer calidad, cercanía y un ambiente
+                que combine tranquilidad con inspiración.</p>
+
+                <p>Desde nuestra apertura en 2024 en Fuenlabrada, hemos crecido gracias a una comunidad que valora
+                lo auténtico, lo artesanal y los pequeños placeres del día a día. Sei Coffee no es solo una cafetería,
+                es un punto de encuentro.</p>
+            </div>
+        </div>
+
+        <div class="bloque-grande text-center">
+            <h2 class="section-title">Ven a visitarnos</h2>
+            <div class="ubicacion mt-4">
+                <h3 class="sub-title mb-3">📍 ¿Dónde estamos?</h3>
+                <p class="mb-3">Nos encontramos en una zona tranquila de Fuenlabrada, perfecta para desconectar y disfrutar de un buen café.</p>
+
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3063.683803804523!2d-3.7953101!3d40.2812546!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd424b84ef09d9d1%3A0x0!2sCalle%20de%20la%20Telef%C3%B3nica%2C%202%2C%2028944%20Fuenlabrada!5e0!3m2!1ses!2ses!4v1707900000000!5m2!1ses!2ses"
+                    width="100%" height="280" style="border:0; border-radius:15px;" 
+                    allowfullscreen="" loading="lazy">
+                </iframe>
+
+                <p class="mt-3">
+                    <strong>C. de la Telefónica, 2</strong><br>
+                    28944 Fuenlabrada, Madrid
+                </p>
+            </div>
+        </div>
+
+        <div class="bloque-grande">
+            <h2 class="section-title text-center">Contacto</h2>
+            <div class="row align-items-center mt-4">
+                <div class="col-md-6 mb-3">
+                    <div class="bloque-blanco contacto-info">
+                        <p><i class="bi bi-clock-fill"></i> <strong>Horario:</strong><br>
+                            Martes a Domingo: 09:00 - 20:30<br>Lunes: Cerrado
+                        </p>
+                        <p><i class="bi bi-telephone-fill"></i> <strong>Teléfono:</strong> 666 18 82 52</p>
+                        <p style="font-style: italic;">Escríbenos por redes o visítanos en persona. ¡Siempre será un placer atenderte!</p>
+                        <div class="text-center contacto-redes my-3">
+                            <a href="https://www.instagram.com/seicoffee_" target="_blank"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.tiktok.com/@sei.coffee" target="_blank"><i class="bi bi-tiktok"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3 text-center">
+                    <img src="img/Inicio/Entrada_fuera.webp" class="img-exterior" alt="Exterior del local">
+                </div>
+            </div>
+        </div>
+
+        <div class="bloque-grande mt-5">
+            <h2 class="section-title">Opiniones de clientes</h2>
+            <div class="row mt-4">
+                <div class="col-md-4 mb-4">
+                    <div class="bloque-blanco testimonial">
+                        <p>“El ambiente perfecto para disfrutar de un café excelente.”</p>
+                        <strong>- Laura M.</strong>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="bloque-blanco testimonial">
+                        <p>“No cambiaría este lugar por nada, ¡el brunch es insuperable!”</p>
+                        <strong>- Andrés G.</strong>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="bloque-blanco testimonial">
+                        <p>“Siempre salgo con una sonrisa y una nueva recomendación.”</p>
+                        <strong>- Silvia F.</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="mt-5 p-4 text-center">
+        <p>© 2026 Sei Coffee</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

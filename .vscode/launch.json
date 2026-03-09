@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-SeiCoffeeApplication<sei_coffee>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.seicoffee.sei_coffee.SeiCoffeeApplication",
+            "projectName": "sei_coffee",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Carta | Sei Coffee</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f6efe7;
+            color: #3b2f2f;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #ecd2a8 !important;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 3rem;
+        }
+
+        .nav-link {
+            background: white;
+            margin: 0 6px;
+            padding: 6px 14px !important;
+            border-radius: 20px;
+            color: #3b2f2f !important;
+        }
+
+        .nav-link:hover {
+            background-color: #f1e3c6;
+        }
+
+        /* Nuevo contenedor para agrupar botón e icono */
+        .nav-iconos-derecha {
+            position: absolute;
+            right: 20px;
+            top: 75%; /* Centrado vertical mejorado */
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Espacio entre el botón y el carrito */
+            z-index: 100;
+        }
+
+        /* El icono del carrito ya no necesita posición absoluta propia */
+        .carrito-icono {
+            font-size: 1.8rem;
+            color: #3b2f2f;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .carrito-icono:hover {
+            color: #5a4646;
+        }
+
+        /* El botón de login se adapta al flexbox */
+        .btn-sei-nav {
+            background: #3b2f2f;
+            color: white !important;
+            border-radius: 20px;
+            padding: 6px 14px !important;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+            white-space: nowrap; /* Evita que el texto se parta */
+        }
+
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            margin: 70px 0 40px;
+            font-weight: 700;
+            font-size: 2.4rem;
+            position: relative;
+            letter-spacing: 1px;
+            cursor: default;
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 90px;              /* ancho normal */
+            height: 3px;
+            background-color: #3b2f2f;
+            margin: 12px auto 0;
+            border-radius: 2px;
+            transition: width 0.4s ease;/* animación suave */
+        }
+
+        /* EFECTO HOVER */
+        h2:hover::after {
+            width: 160px; /* ancho al pasar el ratón */
+        }
+
+        /* CAJA DE CADA CATEGORÍA */
+        .categoria-box {
+            display: flex;
+            align-items: stretch;
+            background-color: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 50px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        /* IMAGEN */
+        .categoria-img {
+            flex: 0 0 45%;
+            display: flex;
+        }
+
+        .categoria-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* PRODUCTOS */
+        .categoria-productos {
+            flex: 0 0 55%;
+            padding: 30px;
+        }
+
+        .producto {
+            border-bottom: 1px solid #e2d6bc;
+            padding: 12px 0;
+        }
+
+        .precio {
+            font-weight: bold;
+        }
+
+        .btn-add {
+            background-color: #3b2f2f;
+            color: white;
+            border-radius: 20px;
+            padding: 6px 16px;
+            border: none;
+        }
+
+        .btn-add:hover {
+            background-color: #5a4646;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .categoria-box {
+                flex-direction: column;
+            }
+
+            .categoria-img {
+                min-height: 220px;
+            }
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #ecd2a8;
+            color: #3b2f2f;
+            border-radius: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg position-relative">
+        <div class="nav-iconos-derecha">
+            <a th:href="@{/login}" class="btn-sei-nav">
+                <i class="bi bi-person-circle me-1"></i> Mi cuenta
+            </a>
+            <a href="/carrito" class="carrito-icono">
+                <i class="bi bi-cart3"></i>
+            </a>
+        </div>
+
+        <div class="container flex-column">
+
+            <!-- LOGO ARRIBA -->
+            <a class="navbar-brand mb-1" href="/">Sei Coffee</a>
+
+            <!-- FILA DEL MENÚ -->
+            <div class="w-100 position-relative d-flex justify-content-center">
+
+                <!-- MENÚ CENTRADO -->
+                <ul class="navbar-nav flex-row mb-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reserva">Reserva</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/fotos-clientes">Fotos</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+
+        <!-- CAFÉ DE ESPECIALIDAD -->
+        <h2>CAFÉ DE ESPECIALIDAD</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/cafeecacao.webp" alt="Café de especialidad">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${cafeEspecialidad}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CAFÉ DE SABOR -->
+        <h2>CAFÉ CON SABOR</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/cafeSabor.png" alt="Café con sabor">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${cafeSabor}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MATCHA -->
+        <h2>MATCHA</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/matcha.png" alt="Matcha">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${matcha}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAI -->
+        <h2>CHAI</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/chai.png" alt="Chai">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${chai}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TÉS E INFUSIONES -->
+        <h2>TÉS E INFUSIONES</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/teinfusion.png" alt="Tés e infusiones">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${tesInfusiones}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BATIDOS -->
+        <h2>BATIDOS</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/batidos.png" alt="Batidos">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${batidos}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SMOOTHIES Y GRANIZADOS -->
+        <h2>SMOOTHIES Y GRANIZADOS</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/smoothie.png" alt="Smoothies y granizados">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${smoothiesGranizados}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- REFRESCOS Y CERVEZAS -->
+        <h2>REFRESCOS Y CERVEZAS</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/refresco.png" alt="Refrescos y cervezas">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${refrescosCervezas}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VINOS -->
+        <h2>VINOS</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/vino.png" alt="Vinos">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${vinos}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OTROS -->
+        <h2>OTROS</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/colacao.png" alt="Otros">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${otros}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BRUNCH -->
+        <h2>BRUNCH</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/brunch.png" alt="Brunch">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${brunch}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOSTAS -->
+        <h2>TOSTAS</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/tosta.png" alt="Tostas">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${tostas}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SÁNDWICH -->
+        <h2>SÁNDWICH</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/focaccia.png" alt="Sándwich">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${sandwich}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CROISSANT -->
+        <h2>CROISSANT</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/croissantchocolate.webp" alt="Croissant">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${croissant}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CROFFLES -->
+        <h2>CROFFLEs</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/croffles.jpeg" alt="Croffles">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${croffles}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TORTITAS -->
+        <h2>TORTITAS</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/tortitas.jpeg" alt="Tortitas">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${tortitas}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PASTELERÍA ARTESANAL -->
+        <h2>PASTELERÍA ARTESANAL</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/pasteleria.png" alt="Pastelería artesanal">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${pasteleriaArtesanal}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOWL -->
+        <h2>BOWL</h2>
+        <div class="categoria-box">
+
+            <div class="categoria-img">
+                <img src="/img/Carta/bowl.png" alt="Bowl">
+            </div>
+
+            <div class="categoria-productos">
+                <div th:each="p : ${bowl}" class="producto row align-items-center">
+                    <div class="col-md-8">
+                        <h5 th:text="${p.nombre}"></h5>
+                        <p th:text="${p.descripcion}"></p>
+                    </div>
+                    <div class="col-md-2 precio">
+                        <span th:text="${p.precio} + ' €'"></span>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <form th:action="@{/carrito/add/{id}(id=${p.idProducto})}" method="post">
+                            <button class="btn-add">Añadir</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="mt-5 p-4 text-center">
+        <p>© 2026 Sei Coffee</p>
+    </footer>
+
+</body>
+</html>
